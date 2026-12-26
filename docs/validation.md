@@ -22,91 +22,84 @@ Les exécutions sur `main` et sur le tag `v1.1.0` ont écrit sur le même tag de
 ## Captures
 
 <details>
-<summary>1. Page de disponibilité en version 1.0.0</summary>
+<summary>Page de disponibilité en version 1.0.0</summary>
 
 ![Page de disponibilité en version 1.0.0](../screenshots/01-application-web.png)
 
 </details>
 
 <details>
-<summary>2. Conteneur local et contrôle HTTP</summary>
+<summary>Conteneur local et contrôle HTTP</summary>
 
 ![Conteneur local et contrôle HTTP](../screenshots/02-conteneur-docker.png)
 
 </details>
 
 <details>
-<summary>3. Arrêt de la livraison après le premier scan</summary>
-
-![Arrêt de la livraison après le premier scan](../screenshots/03-blocage-trivy.png)
-
-</details>
-
-<details>
-<summary>4. Première livraison réussie après mise à jour de BusyBox</summary>
+<summary>Première livraison réussie après mise à jour de BusyBox</summary>
 
 ![Première livraison réussie après mise à jour de BusyBox](../screenshots/04-pipeline-ci-valide.png)
 
 </details>
 
 <details>
-<summary>5. Codes HTTP et version attendus</summary>
+<summary>Codes HTTP et version attendus</summary>
 
 ![Codes HTTP et version attendus](../screenshots/05-tests-http.png)
 
 </details>
 
 <details>
-<summary>6. Analyse du dépôt, du Dockerfile et de l’image</summary>
+<summary>Analyse du dépôt, du Dockerfile et de l’image</summary>
 
 ![Analyse du dépôt, du Dockerfile et de l’image](../screenshots/06-analyse-trivy.png)
 
 </details>
 
 <details>
-<summary>7. Bilan de sécurité et artefacts</summary>
+<summary>Bilan de sécurité et artefacts</summary>
 
 ![Bilan de sécurité et artefacts](../screenshots/07-rapport-securite.png)
 
 </details>
 
 <details>
-<summary>8. Publication des couches et empreinte de l’image</summary>
+<summary>Publication des couches et empreinte de l’image</summary>
 
 ![Publication des couches et empreinte de l’image](../screenshots/08-publication-ghcr.png)
 
 </details>
 
 <details>
-<summary>9. Image publique dans GitHub Container Registry</summary>
+<summary>Image publique dans GitHub Container Registry</summary>
 
 ![Image publique dans GitHub Container Registry](../screenshots/09-image-docker-publiee.png)
 
 </details>
 
 <details>
-<summary>10. Échec volontaire du test HTTP</summary>
+<summary>Échec volontaire du test HTTP</summary>
 
 ![Échec volontaire du test HTTP](../screenshots/10-echec-controle.png)
 
 </details>
 
 <details>
-<summary>11. CI réussie sur la branche de test, livraison ignorée</summary>
+<summary>CI réussie sur la branche de test, livraison ignorée</summary>
 
 ![CI réussie sur la branche de test, livraison ignorée](../screenshots/11-correction-pipeline.png)
 
 </details>
 
 <details>
-<summary>12. Temps de réponse affiché en version 1.1.0</summary>
+<summary>Temps de réponse affiché en version 1.1.0</summary>
 
 ![Temps de réponse affiché en version 1.1.0](../screenshots/12-deploiement-valide.png)
 
 </details>
 
 <details>
-<summary>13. Retour de la version 1.1.0 à la version 1.0.0</summary>
+<summary>Retour de la version 1.1.0 à la version 1.0.0</summary>
 
 ![Retour de la version 1.1.0 à la version 1.0.0](../screenshots/13-rollback.png)
 
