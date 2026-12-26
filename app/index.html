@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>État du service web</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff3f7;color:#102643;font:16px system-ui;min-height:100vh;display:grid;place-items:center}
+main{width:min(90%,730px)}header,footer,dl{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header,footer{font:13px monospace;color:#435875}article{background:white;border:1px solid #d6e0ea;border-radius:20px;margin:22px 0;padding:clamp(24px,6vw,52px);box-shadow:0 12px 36px #17314c09}
+h1{font-size:clamp(27px,5vw,43px);letter-spacing:-.04em;margin:20px 0 8px}p,dt{color:#53647a}dl{border-top:1px solid #dde5ec;padding-top:26px;margin:32px 0 0}dt{font-size:14px}dd{margin:6px 0;font:600 17px monospace}
+b{display:inline-block;background:#edf2fa;padding:7px 14px;border-radius:24px;font-size:14px}b.ok{background:#e2f8ef;color:#006748}b.error{background:#fff0eb;color:#992d18}
+</style>
+<main>
+<header><strong>LABORATOIRE DEVSECOPS</strong><span>01 / SERVICE WEB</span></header>
+<article>
+<b role="status">Vérification en cours</b>
+<h1>État du service web</h1>
+<p id="detail">Interrogation du serveur HTTP…</p>
+<dl><div><dt>Version</dt><dd>1.0.0</dd></div><div><dt>Serveur</dt><dd>Nginx</dd></div><div><dt>Point de contrôle</dt><dd>/health</dd></div></dl>
+</article>
+<footer><span>GitHub Actions / Docker</span><time></time></footer>
+</main>
+<script>
+async function check(){
+ const badge=document.querySelector('b'), detail=document.querySelector('#detail');
+ try{
+  const response=await fetch('/health',{cache:'no-store',signal:AbortSignal.timeout(3000)});
+  if(response.status!==200||(await response.text()).trim()!=='ok') throw Error();
+  badge.className='ok';badge.textContent='● En ligne';
+  detail.textContent='Le serveur a répondu au contrôle de disponibilité (HTTP 200).';
+ }catch{
+  badge.className='error';badge.textContent='Contrôle en échec';
+  detail.textContent='La réponse attendue du serveur n’a pas été reçue.';
+ }
+ document.querySelector('time').textContent='Dernier contrôle à '+new Date().toLocaleTimeString('fr-FR');
+}
+check();setInterval(check,15000);
+</script>
+</html>
