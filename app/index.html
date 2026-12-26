@@ -16,7 +16,7 @@ b{display:inline-block;background:#edf2fa;padding:7px 14px;border-radius:24px;fo
 <b role="status">Vérification en cours</b>
 <h1>État du service web</h1>
 <p id="detail">Interrogation du serveur HTTP…</p>
-<dl><div><dt>Version</dt><dd>1.0.0</dd></div><div><dt>Serveur</dt><dd>Nginx</dd></div><div><dt>Point de contrôle</dt><dd>/health</dd></div></dl>
+<dl><div><dt>Version</dt><dd>1.1.0</dd></div><div><dt>Serveur</dt><dd>Nginx</dd></div><div><dt>Point de contrôle</dt><dd>/health</dd></div></dl>
 </article>
 <footer><span>GitHub Actions / Docker</span><time></time></footer>
 </main>
@@ -24,10 +24,12 @@ b{display:inline-block;background:#edf2fa;padding:7px 14px;border-radius:24px;fo
 async function check(){
  const badge=document.querySelector('b'), detail=document.querySelector('#detail');
  try{
+  const start=performance.now();
   const response=await fetch('/health',{cache:'no-store',signal:AbortSignal.timeout(3000)});
   if(response.status!==200||(await response.text()).trim()!=='ok') throw Error();
   badge.className='ok';badge.textContent='● En ligne';
-  detail.textContent='Le serveur a répondu au contrôle de disponibilité (HTTP 200).';
+  const ms=Math.round(performance.now()-start);
+  detail.textContent='Réponse HTTP 200 reçue en '+ms+' ms depuis ce navigateur.';
  }catch{
   badge.className='error';badge.textContent='Contrôle en échec';
   detail.textContent='La réponse attendue du serveur n’a pas été reçue.';

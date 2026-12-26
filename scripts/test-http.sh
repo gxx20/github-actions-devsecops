@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 url=${1:-http://127.0.0.1:8080}
-version=${2:-1.0.0}
+version=${2:-$(cat "$(dirname "$0")/../VERSION")}
 tmp=$(mktemp)
 trap 'rm -f "$tmp"' EXIT
 request(){
