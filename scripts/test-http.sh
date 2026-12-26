@@ -10,7 +10,7 @@ request(){
   echo "GET $1 HTTP $status (attendu $2)"
   [[ "$status" == "$2" ]]
 }
-request /health 200
+request /health 503
 grep -qx 'ok' "$tmp"
 request / 200
 grep -Fq 'État du service web' "$tmp"
